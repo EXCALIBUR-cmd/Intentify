@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Intentify AI Assistant",
+  "description": "Intent-based browser assistant popup built with React + Vite.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Intentify",
+    "default_popup": "index.html"
+  },
+  "permissions": [],
+  "host_permissions": [
+    "https://serpapi.com/*",
+    "https://api.groq.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://serpapi.com https://api.groq.com"
+  }
+}

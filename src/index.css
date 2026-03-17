@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 360px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  background:
+    radial-gradient(140% 90% at 5% 0%, rgba(163, 230, 53, 0.12) 0%, rgba(6, 10, 22, 0) 48%),
+    radial-gradient(95% 95% at 100% 0%, rgba(56, 189, 248, 0.15) 0%, rgba(4, 7, 16, 0) 56%),
+    linear-gradient(180deg, #090d17 0%, #070a12 100%);
+  color: #dde3f0;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.popup-shell {
+  width: min(1320px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 14px;
+}
+
+.popup-panel {
+  min-height: calc(100vh - 28px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(16, 22, 38, 0.83), rgba(10, 14, 24, 0.88));
+  padding: 14px;
+  box-shadow: 0 16px 45px -24px rgba(2, 4, 12, 0.9);
+}
+
+.app-layout {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(320px, 0.4fr) minmax(360px, 0.6fr);
+}
+
+.app-left,
+.app-right {
+  min-height: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.app-left::-webkit-scrollbar,
+.app-right::-webkit-scrollbar {
+  display: none;
+}
+
+.app-left {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.app-right {
+  overflow-y: auto;
+  padding-left: 4px;
+}
+
+@media (max-width: 1024px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .app-left,
+  .app-right {
+    padding: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .popup-shell {
+    width: 100%;
+    min-height: 100vh;
+    padding: 10px;
+  }
+
+  .popup-panel {
+    min-height: calc(100vh - 20px);
+  }
+}
